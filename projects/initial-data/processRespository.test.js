@@ -2,7 +2,7 @@ import { tmpdir } from 'node:os';
 import { sep } from 'node:path';
 import fs from 'fs';
 
-import { fetchRepoCreationDate } from './main.js';
+import { fetchRepositoriesWithTopic, extractRepositoryData } from './main.js';
 import { getInput } from './setup.js';
 import { Octokit } from 'octokit';
 import { DataRecorder } from './dataRecorder.js';
@@ -44,10 +44,27 @@ describe('Basic tests', () => {
     });
   });
 
-  it('Simple use of Octokit calls the GitHub API', async () => {
-    let data;
-    data = await fetchRepoCreationDate(octokit, 'octocat', 'hello-world');
-    expect(data).toEqual(1550934514000);
+  it('fetchRepositoriesWithTopic fetches repositories with the specified topic', async () => {
+    const repos = await fetchRepositoriesWithTopic(octokit, 'json-schema', 3);
+    expect(repos.length).toBeGreaterThan(0);
+    expect(repos.length).toBeLessThanOrEqual(3);
+    expect(repos[0].topics).toContain('json-schema');
+  });
+
+  it('extractRepositoryData correctly extracts data from a repository', () => {
+    const mockRepo = {
+      full_name: 'owner/repo',
+      created_at: '2020-01-01T00:00:00Z',
+      topics: ['json-schema', 'validation']
+    };
+    
+    const data = extractRepositoryData(mockRepo);
+    
+    expect(data.repository).toBe('owner/repo');
+    expect(data.repoTopics).toBe('"json-schema, validation"');
+    expect(data.creation).toBe(Date.parse('2020-01-01T00:00:00Z'));
+    expect(data.date_first_commit).toBeNull();
+    expect(data.date_first_release).toBeNull();
   });
 
   it('DataRecorder writes JSON data to csv file', async () => {
