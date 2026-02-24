@@ -147,3 +147,6 @@ dist
 
 # Don't commit .env!!
 .env
+
+# Don't commit generated CSV data files
+data/
