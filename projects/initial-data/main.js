@@ -143,7 +143,7 @@ async function main(token, topic, numRepos) {
   let processedRepos = 0;
 
   const csvColumns = [
-    'repo',
+    'repository',
     'repo_topics',
     'date_first_commit',
     'creation',
