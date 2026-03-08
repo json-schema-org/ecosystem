@@ -8,14 +8,26 @@ export class DataRecorder {
   }
 
   #createFile() {
-    if (!fs.existsSync(this.fileName)) {
-      const headerLine = `${this.columns.join(',')}\n`;
-      fs.writeFileSync(this.fileName, headerLine, 'utf8');
+    try {
+      if (!fs.existsSync(this.fileName)) {
+        const headerLine = `${this.columns.join(',')}\n`;
+        fs.writeFileSync(this.fileName, headerLine, 'utf8');
+      }
+    } catch (err) {
+      console.log('Error creating file:');
+      console.error(err);
+      process.exit(1);
     }
   }
 
   appendToCSV(data) {
-    const csvLine = `${data.join(',')}\n`;
-    fs.appendFileSync(this.fileName, csvLine, 'utf8');
+    try {
+      const csvLine = `${data.join(',')}\n`;
+      fs.appendFileSync(this.fileName, csvLine, 'utf8');
+    } catch (err) {
+      console.log('Error appending to CSV:');
+      console.error(err);
+      process.exit(1);
+    }
   }
 }

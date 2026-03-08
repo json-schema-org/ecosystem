@@ -6,12 +6,18 @@ import { DataRecorder } from './dataRecorder.js';
 const CSV_FILE_NAME = `initialTopicRepoData-${Date.now()}.csv`;
 
 export async function fetchRepoCreationDate(octokit, owner, repo) {
-  console.log(`Fetching creation date for repository: ${owner}/${repo}`);
-  const response = await octokit.request('GET /repos/{owner}/{repo}', {
-    owner,
-    repo,
-  });
-  return Date.parse(response.data.created_at);
+  try {
+    console.log(`Fetching creation date for repository: ${owner}/${repo}`);
+    const response = await octokit.request('GET /repos/{owner}/{repo}', {
+      owner,
+      repo,
+    });
+    return Date.parse(response.data.created_at);
+  } catch (err) {
+    console.log('Error fetching repo creation date:');
+    console.error(err);
+    process.exit(1);
+  }
 }
 
 async function fetchFirstCommitDate(octokit, owner, repo) {
@@ -51,12 +57,18 @@ async function fetchFirstCommitDate(octokit, owner, repo) {
 }
 
 async function fetchRepoTopics(octokit, owner, repo) {
-  console.log(`Fetching topics for repository: ${owner}/${repo}`);
-  const response = await octokit.request('GET /repos/{owner}/{repo}/topics', {
-    owner,
-    repo,
-  });
-  return response.data.names;
+  try {
+    console.log(`Fetching topics for repository: ${owner}/${repo}`);
+    const response = await octokit.request('GET /repos/{owner}/{repo}/topics', {
+      owner,
+      repo,
+    });
+    return response.data.names;
+  } catch (err) {
+    console.log('Error fetching repo topics:');
+    console.error(err);
+    process.exit(1);
+  }
 }
 
 async function fetchFirstReleaseDate(octokit, owner, repo) {
@@ -173,10 +185,16 @@ async function main(token, topic, numRepos) {
 }
 
 export function runMain() {
-  const { token, topic, numRepos } = getInput();
-  console.log(
-    `Starting process with token: REDACTED, topic: ${topic}, numRepos: ${numRepos}`,
-  );
+  try {
+    const { token, topic, numRepos } = getInput();
+    console.log(
+      `Starting process with token: REDACTED, topic: ${topic}, numRepos: ${numRepos}`,
+    );
 
-  main(token, topic, numRepos);
+    main(token, topic, numRepos);
+  } catch (err) {
+    console.log('Error in runMain:');
+    console.error(err);
+    process.exit(1);
+  }
 }
