@@ -18,7 +18,7 @@
     "cheerio": "1.0.0-rc.12",
     "dotenv": "^16.4.1",
     "minimist": "^1.2.8",
-    "octokit": "^3.1.2"
+    "octokit": "^5.0.5"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.24.3",
