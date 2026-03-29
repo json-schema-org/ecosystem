@@ -1,0 +1,8 @@
+{
+  "name": "qualification-observability",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "node ./src/collectMetrics.mjs"
+  }
+}
