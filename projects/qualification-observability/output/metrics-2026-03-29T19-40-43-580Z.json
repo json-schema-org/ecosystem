@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "generatedAt": "2026-03-29T19:40:43.580Z",
+    "generator": "projects/qualification-observability/src/collectMetrics.mjs",
+    "note": "Each run creates a timestamped snapshot plus a latest snapshot to make weekly automation easy."
+  },
+  "metrics": [
+    {
+      "id": "npm-ajv-weekly-downloads",
+      "label": "ajv weekly downloads",
+      "type": "npm-downloads",
+      "status": "ok",
+      "collectedAt": "2026-03-29T19:40:43.580Z",
+      "value": 272281769,
+      "unit": "downloads/week",
+      "source": {
+        "label": "npm downloads API",
+        "url": "https://api.npmjs.org/downloads/point/last-week/ajv"
+      },
+      "details": {
+        "package": "ajv",
+        "start": "2026-03-22",
+        "end": "2026-03-28"
+      }
+    },
+    {
+      "id": "npm-hyperjump-weekly-downloads",
+      "label": "@hyperjump/json-schema weekly downloads",
+      "type": "npm-downloads",
+      "status": "ok",
+      "collectedAt": "2026-03-29T19:40:43.580Z",
+      "value": 163942,
+      "unit": "downloads/week",
+      "source": {
+        "label": "npm downloads API",
+        "url": "https://api.npmjs.org/downloads/point/last-week/%40hyperjump%2Fjson-schema"
+      },
+      "details": {
+        "package": "@hyperjump/json-schema",
+        "start": "2026-03-22",
+        "end": "2026-03-28"
+      }
+    },
+    {
+      "id": "github-json-schema-topic-repositories",
+      "label": "GitHub repositories tagged json-schema",
+      "type": "github-topic-count",
+      "status": "ok",
+      "collectedAt": "2026-03-29T19:40:43.580Z",
+      "value": 2511,
+      "unit": "repositories",
+      "source": {
+        "label": "GitHub search API",
+        "url": "https://api.github.com/search/repositories?q=topic:json-schema&per_page=1"
+      },
+      "details": {
+        "incomplete_results": false
+      }
+    }
+  ]
+}

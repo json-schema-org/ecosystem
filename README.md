@@ -27,3 +27,8 @@ While we don't yet have a [Landscape Diagram](https://github.com/json-schema-org
 ## How do we start?
 
 See https://github.com/json-schema-org/community/issues/518
+
+## Qualification-task proof of concept
+
+The GSoC 2026 Ecosystem Observability qualification-task submission in this fork lives in
+`projects/qualification-observability/`.
